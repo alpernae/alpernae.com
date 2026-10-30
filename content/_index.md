@@ -1,3 +1,4 @@
 ---
-title: "alpernae"
+title: "Home"
+description: "alpernae personal site"
 ---

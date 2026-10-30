@@ -1,0 +1,48 @@
+{{ define "main" }}
+<div class="wrap page home">
+  <!-- ── 404 error ── -->
+  <section class="panel hero-panel" aria-labelledby="not-found-name">
+    <div class="panel-cap">
+      <span>ERROR 01</span>
+      <span>PAGE NOT FOUND</span>
+      <span class="cap-status"><i aria-hidden="true"></i> INACTIVE</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="jp">第四百四號</span>
+          <span class="sep">//</span>
+          <span>CHAPTER 404 — NOT FOUND</span>
+        </p>
+
+        <h1 class="hero-name" id="not-found-name"><span>4</span><span>0</span><span>4</span><span class="cursor"></span></h1>
+
+        <p class="hero-sub"><span class="prompt">$</span> command not found: <span class="developer">{{ .RelPermalink }}</span></p>
+
+        <div class="bio-block">
+          <div class="bio-cmd"><span class="prompt">$</span> whoami</div>
+          <p class="bio">
+            The file you're looking for doesn't exist on this system.<br>
+            It may have been moved, deleted, or never existed.<br>
+            <span class="bio-dim">Use the navigation below to return to active sectors.</span>
+          </p>
+        </div>
+
+        <div class="tags" aria-label="Navigate elsewhere">
+          <a href="/" class="tag">~/home</a>
+          <a href="/blog" class="tag">~/blog</a>
+          <a href="/cves" class="tag">~/cves</a>
+          <a href="/exploits" class="tag">~/exploits</a>
+          <a href="/products" class="tag">~/products</a>
+        </div>
+
+        <div class="hero-foot">
+          <span>// END OF SUBJECT FILE</span>
+          <span class="hero-scroll">RETRY <span aria-hidden="true">↲</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end }}

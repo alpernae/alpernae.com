@@ -1,26 +1,29 @@
-<nav>
-  <div class="wrap inner">
-    <a href="/" class="nav-logo">root@alpernae.com:~$<span class="cursor"></span></a>
-    <div class="nav-right">
-      <ul class="nav-links">
-        <li><a href="/"         {{ if .IsHome }}class="active"{{ end }}>~/home</a></li>
-        <li><a href="/blog"     {{ if eq .Section "blog" }}class="active"{{ end }}>~/blog</a></li>
-        <li><a href="/cves"     {{ if eq .Section "cves" }}class="active"{{ end }}>~/cves</a></li>
-        <li><a href="/exploits" {{ if eq .Section "exploits" }}class="active"{{ end }}>~/exploits</a></li>
-      </ul>
-      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light/dark mode" title="Toggle theme">
-        <span class="theme-icon-dark">◐</span>
-        <span class="theme-icon-light">◑</span>
-      </button>
-    </div>
+<nav class="tabbar" aria-label="Primary">
+  <a href="/" class="nav-logo" aria-label="alpernae — home">
+    <span class="logo-user">root@alpernae</span><span class="logo-path">:~$</span><span class="cursor"></span>
+  </a>
+
+  <div class="nav-right">
+    <span class="nav-status"><i aria-hidden="true"></i> online</span>
+    <ul class="nav-links">
+      <li><a href="/"         {{ if .IsHome }}class="active"{{ end }}>~/home</a></li>
+      <li><a href="/blog"     {{ if eq .Section "blog" }}class="active"{{ end }}>~/blog</a></li>
+      <li><a href="/cves"     {{ if eq .Section "cves" }}class="active"{{ end }}>~/cves</a></li>
+      <li><a href="/exploits" {{ if eq .Section "exploits" }}class="active"{{ end }}>~/exploits</a></li>
+      <li><a href="/products" {{ if eq .Section "products" }}class="active"{{ end }}>~/products</a></li>
+    </ul>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle phosphor / paper theme" title="Toggle phosphor / paper theme">
+      <span class="theme-icon theme-icon-dark" aria-hidden="true">◐</span>
+      <span class="theme-icon theme-icon-light" aria-hidden="true">◑</span>
+      <span class="theme-label" aria-hidden="true">theme</span>
+    </button>
   </div>
 </nav>
 
 <script>
 function toggleTheme() {
   var html = document.documentElement;
-  var current = html.getAttribute('data-theme') ||
-    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var current = html.getAttribute('data-theme') || 'dark';
   var next = current === 'light' ? 'dark' : 'light';
   html.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);

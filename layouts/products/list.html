@@ -1,0 +1,35 @@
+{{ define "main" }}
+<div class="wrap product-wrap">
+  <h1>Products</h1>
+  
+  {{ if .Pages }}
+  <div class="product-grid">
+    {{ range .Pages }}
+    <a href="{{ .Params.link }}" target="_blank" rel="noopener" class="product-card-link">
+      <div class="product-card">
+        <div class="product-image">
+          {{ if .Params.logo }}
+          <img src="{{ .Params.logo }}" alt="{{ .Title }}" class="product-logo">
+          {{ else }}
+          <div class="product-logo-default">
+            <span>{{ .Title }}</span>
+          </div>
+          {{ end }}
+        </div>
+        <div class="product-info">
+          <h2>{{ .Title }}</h2>
+          {{ if .Params.category }}
+          <span class="product-category">{{ .Params.category }}</span>
+          {{ end }}
+          <p class="product-desc">{{ .Description }}</p>
+        </div>
+        <span class="product-arrow">→</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+  {{ else }}
+  <p>No products found. Add some products to get started!</p>
+  {{ end }}
+</div>
+{{ end }}

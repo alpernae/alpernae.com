@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <span class="foot-word">alpernae<span class="cursor"></span></span>
+      <p>Application security researcher. CVEs, exploit proof-of-concepts, and field notes from the terminal.</p>
+    </div>
+
+    <div class="foot-col">
+      <span class="foot-label">// index</span>
+      <a href="/">~/home</a>
+      <a href="/blog">~/blog</a>
+      <a href="/cves">~/cves</a>
+      <a href="/exploits">~/exploits</a>
+    </div>
+
+    <div class="foot-col">
+      <span class="foot-label">// elsewhere</span>
+      {{ with .Site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">github ↗</a>{{ end }}
+      {{ with .Site.Params.twitter }}<a href="{{ . }}" target="_blank" rel="noopener">x / twitter ↗</a>{{ end }}
+      {{ with .Site.Params.hackerone }}<a href="{{ . }}" target="_blank" rel="noopener">hackerone ↗</a>{{ end }}
+      {{ with .Site.Params.linkedin }}<a href="{{ . }}" target="_blank" rel="noopener">linkedin ↗</a>{{ end }}
+      {{ with .Site.Params.exploitdb }}<a href="{{ . }}" target="_blank" rel="noopener">exploit-db ↗</a>{{ end }}
+    </div>
+
+    <div class="foot-col foot-colophon">
+      <span class="foot-label">// colophon</span>
+      <p>Set in Rubik Mono One &amp; IBM Plex Mono. Printed in the terminal. Hidden commands: <span class="foot-key">snake</span> · <span class="foot-key">sudo</span>.</p>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="barcode-label">ALP—2026—001</span>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <span>© {{ now.Format "2006" }} alpernae · all rights reserved</span>
+    <span class="foot-end"><span class="kanji" aria-hidden="true">完</span> end of volume 01</span>
+    <a href="mailto:hey@alpernae.com" class="footer-mail">hey@alpernae.com</a>
+  </div>
+</footer>

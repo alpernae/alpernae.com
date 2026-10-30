@@ -1,44 +1,70 @@
 {{ define "main" }}
-<div class="cve-wrap">
-<div class="page-heading">
-  <h1><span class="prompt">$</span> ls -la ./cves/</h1>
-  <p class="sub">{{ len hugo.Data.cves }} vulnerabilities disclosed</p>
-</div>
+<div class="wrap cve-wrap page">
+  <header class="page-head">
+    <div class="page-cap">
+      <span>FILE 04</span>
+      <span>~/cves</span>
+      <span>{{ len hugo.Data.cves }} RECORDS</span>
+    </div>
+    <div class="page-head-body">
+      <div>
+        <p class="eyebrow eyebrow-tight">
+          <span class="jp">第四章</span>
+          <span class="sep">//</span>
+          <span>CASE FILES</span>
+        </p>
+        <h1>CASE FILES</h1>
+        <p class="page-sub"><span class="prompt">$</span> ls -la ./cves/ <span class="dim">— vulnerabilities disclosed</span></p>
+      </div>
+    </div>
+    <div class="stamp page-stamp" aria-hidden="true">
+      <span class="stamp-jp">漏</span>
+      <small>CVE</small>
+    </div>
+    <span class="ghost-kanji" aria-hidden="true">漏</span>
+  </header>
 
-<table class="cve-table">
-  <thead>
-    <tr>
-      <th>CVE / GHSA ID</th>
-      <th>vendor / product</th>
-      <th>type</th>
-      <th>severity</th>
-      <th>description</th>
-    </tr>
-  </thead>
-  <tbody>
-    {{ range hugo.Data.cves }}
-    {{ $link := .advisory | default .github_advisory | default .blog_ref }}
-    {{ $isGHSA := hasPrefix .id "GHSA" }}
-    <tr {{ if $link }}class="cve-row-link" onclick="window.open('{{ $link }}','_blank')" tabindex="0"{{ end }}>
-      <td style="white-space:nowrap">
-        {{ if $isGHSA }}
-        <a href="{{ $link }}" target="_blank" rel="noopener" class="cve-id" onclick="event.stopPropagation()">{{ .id }}</a>
-        {{ else if $link }}
-        <a href="{{ $link }}" target="_blank" rel="noopener" class="cve-id" onclick="event.stopPropagation()">{{ .id }}</a>
-        {{ if .github_advisory }}
-        <a href="{{ .github_advisory }}" target="_blank" rel="noopener" class="ghsa-badge" onclick="event.stopPropagation()" title="GitHub Security Advisory">GHSA</a>
+  <div class="panel table-panel">
+    <table class="cve-table">
+      <thead>
+        <tr>
+          <th>CVE / GHSA ID</th>
+          <th>vendor / product</th>
+          <th>type</th>
+          <th>severity</th>
+          <th>description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range hugo.Data.cves }}
+        {{ $link := .advisory | default .github_advisory | default .blog_ref }}
+        {{ $isGHSA := hasPrefix .id "GHSA" }}
+        <tr {{ if $link }}class="cve-row-link" onclick="window.open('{{ $link }}','_blank')" onkeydown="if(event.key==='Enter'){window.open('{{ $link }}','_blank')}" tabindex="0"{{ end }}>
+          <td data-label="CVE / GHSA" style="white-space:nowrap">
+            {{ if $isGHSA }}
+            <a href="{{ $link }}" target="_blank" rel="noopener" class="cve-id" onclick="event.stopPropagation()">{{ .id }}</a>
+            {{ else if $link }}
+            <a href="{{ $link }}" target="_blank" rel="noopener" class="cve-id" onclick="event.stopPropagation()">{{ .id }}</a>
+            {{ if .github_advisory }}
+            <a href="{{ .github_advisory }}" target="_blank" rel="noopener" class="ghsa-badge" onclick="event.stopPropagation()" title="GitHub Security Advisory">GHSA</a>
+            {{ end }}
+            {{ else }}
+            <span class="cve-id">{{ .id }}</span>
+            {{ end }}
+          </td>
+          <td data-label="vendor">{{ .vendor }}</td>
+          <td class="cve-type" data-label="type">{{ .type }}</td>
+          <td data-label="severity"><span class="sev sev-{{ lower .severity }}">{{ upper .severity }}&nbsp;{{ .cvss }}</span></td>
+          <td class="cve-desc" data-label="description">{{ .description }}</td>
+        </tr>
         {{ end }}
-        {{ else }}
-        <span class="cve-id">{{ .id }}</span>
-        {{ end }}
-      </td>
-      <td>{{ .vendor }}</td>
-      <td class="cve-type">{{ .type }}</td>
-      <td><span class="sev sev-{{ lower .severity }}">{{ upper .severity }}&nbsp;{{ .cvss }}</span></td>
-      <td class="cve-desc">{{ .description }}</td>
-    </tr>
-    {{ end }}
-  </tbody>
-</table>
+      </tbody>
+    </table>
+
+    <div class="table-foot">
+      <span><span class="prompt">$</span> grep -i "security" ./cves/</span>
+      <span>{{ len hugo.Data.cves }} records · updated 2026</span>
+    </div>
+  </div>
 </div>
 {{ end }}

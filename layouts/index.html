@@ -1,9 +1,200 @@
 {{ define "main" }}
-<!-- easter eggs: type "snake" anywhere to play snake, type "sudo" anywhere to run rm -rf / -->
-<div class="wrap">
-<div class="hero">
-  <h1 class="hero-name" id="hero-name"><span>a</span><span>l</span><span>p</span><span>e</span><span>r</span><span>n</span><span>a</span><span>e</span><span class="cursor"></span></h1>
-  <p class="hero-sub">Application Security Researcher</p>
+{{ $posts := where .Site.RegularPages "Section" "blog" }}
+{{ $exploits := where .Site.RegularPages "Section" "exploits" }}
+{{ $products := where .Site.RegularPages "Section" "products" }}
+{{ $cves := hugo.Data.cves }}
+<div class="wrap page home">
+
+  <!-- ── hero ── -->
+  <section class="panel hero-panel" aria-labelledby="hero-name">
+    <div class="panel-cap">
+      <span>FIG. 01</span>
+      <span>SUBJECT / PROFILE</span>
+      <span class="cap-status"><i aria-hidden="true"></i> ACTIVE</span>
+    </div>
+
+    <span class="vert-jp" aria-hidden="true">脆弱性研究者</span>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="jp">第一章</span>
+          <span class="sep">//</span>
+          <span>CHAPTER 01 — WHOAMI</span>
+        </p>
+
+        <h1 class="hero-name" id="hero-name"><span>a</span><span>l</span><span>p</span><span>e</span><span>r</span><span>n</span><span>a</span><span>e</span><span class="cursor"></span></h1>
+
+        <p class="hero-sub">
+  <span class="prompt">$</span> 
+  <span class="developer">Application Security Researcher - Software Developer</span>
+</p>
+</p>
+
+        <div class="bio-block">
+          <div class="bio-cmd"><span class="prompt">$</span> whoami</div>
+          <p class="bio">
+            I'm Alperen, an application security researcher and software developer with an interest in breaking things, solving problems, and building useful software.<br><br>
+            My work spans application security research, bug bounty hunting, and software development. I enjoy exploring how applications work, uncovering vulnerabilities, developing tools, and turning ideas into practical software.<br><br>
+            Whether I'm researching security flaws or building applications from scratch, I'm driven by curiosity, experimentation, and the desire to create things that make a difference.
+          </p>
+        </div>
+
+        <div class="tags" aria-label="Focus areas">
+          <span class="tag">web security</span>
+          <span class="tag">source code security</span>
+          <span class="tag">mobile security</span>
+          <span class="tag">bug bounty</span>
+          <span class="tag">exploit dev</span>
+          <span class="tag">full-stack dev</span>
+          <span class="tag">desktop apps</span>
+          <span class="tag">open source</span>
+          <span class="tag">software dev</span>
+        </div>
+
+        <div class="socials">
+          {{ with .Site.Params.github }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="cmd-btn">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            github
+          </a>
+          {{ end }}
+          {{ with .Site.Params.twitter }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="cmd-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            x / twitter
+          </a>
+          {{ end }}
+          {{ with .Site.Params.hackerone }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="cmd-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.207 0c-.4836 0-.8774.1018-1.1823.3002-.3044.2003-.4592.4627-.4592.7798v21.809c0 .2766.1581.5277.4752.7609.315.2335.7031.3501 1.1664.3501.4427 0 .8306-.1166 1.1678-.3501.3352-.231.5058-.4843.5058-.761V1.0815c0-.319-.1623-.5769-.4893-.7813C8.0644.1018 7.6702 0 7.207 0zm9.5234 8.662c-.4836 0-.8717.0981-1.1683.3007l-4.439 2.7822c-.1988.1861-.2841.4687-.2473.855.0342.3826.2108.747.5238 1.0907.3145.346.6662.5626 1.0684.6547.3963.0899.6973.041.8962-.143l1.7551-1.0951v9.7817c0 .2767.1522.5278.4607.761.3007.2335.6873.3501 1.1504.3501.463 0 .863-.1166 1.1983-.3501.3371-.2332.5058-.4843.5058-.761V9.7381c0-.3193-.165-.577-.4898-.7754-.3252-.2026-.7288-.3007-1.2143-.3007z"/></svg>
+            hackerone
+          </a>
+          {{ end }}
+          {{ with .Site.Params.linkedin }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="cmd-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            linkedin
+          </a>
+          {{ end }}
+          {{ with .Site.Params.exploitdb }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="cmd-btn">
+            <img src="/images/edb-spider.png" alt="" aria-hidden="true" width="20" height="16" class="edb-icon">
+            exploit-db
+          </a>
+          {{ end }}
+        </div>
+
+        <div class="hero-foot">
+          <span>// END OF SUBJECT FILE</span>
+          <span class="hero-scroll">SCROLL <span aria-hidden="true">↓</span></span>
+        </div>
+      </div>
+
+      <!-- dossier -->
+      <aside class="dossier dossier-portrait" aria-label="Profile dossier">
+        <div class="dossier-head">
+          <span>SUBJECT</span>
+          <span>FILE — 001</span>
+        </div>
+
+        <div class="mask-stage portrait-stage">
+          <img class="dossier-photo" src="/images/alpernae-portrait.jpg" alt="Alpernae — portrait" width="400" height="400">
+          <span class="photo-halftone" aria-hidden="true"></span>
+          <span class="scan" aria-hidden="true"></span>
+          <div class="stamp dossier-stamp" aria-hidden="true">
+            <span class="stamp-jp">検証済</span>
+            <small>VERIFIED</small>
+          </div>
+        </div>
+
+        <dl class="dossier-data">
+          <div class="dossier-row"><dt>name</dt><dd>Alperen Ergel</dd></div>
+          <div class="dossier-row"><dt>role</dt><dd>appsec researcher - software developer</dd></div>
+          <div class="dossier-row"><dt>status</dt><dd class="live">hacking & developing</dd></div>
+          <div class="dossier-row"><dt>base</dt><dd>türkiye / remote</dd></div>
+        </dl>
+
+        <div class="dossier-foot">
+          <div class="barcode" aria-hidden="true"></div>
+          <small>ALP—2026</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── ticker ── -->
+  {{ $ticker := slice "APPLICATION SECURITY" "BUG BOUNTY" "SOURCE REVIEW" "MOBILE SECURITY" "EXPLOIT DEV" }}
+  {{ range $cves }}{{ $ticker = $ticker | append .id }}{{ end }}
+  <div class="ticker" aria-label="Disclosures and focus areas">
+    <div class="ticker-track">
+      {{ range seq 2 }}
+      <div class="ticker-set"{{ if eq . 2 }} aria-hidden="true"{{ end }}>
+        {{ range $ticker }}
+        <span class="ticker-item"><span class="tick-star" aria-hidden="true">✦</span>{{ . }}</span>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <!-- ── stats ── -->
+  <section class="stat-grid" aria-label="At a glance">
+    <a class="stat" href="/cves">
+      <span class="stat-label"><span>/01</span><span>disclosures</span></span>
+      <strong class="stat-num">{{ printf "%02d" (len $cves) }}</strong>
+      <span class="stat-sub"><span>CVE / GHSA</span><span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="stat" href="/blog">
+      <span class="stat-label"><span>/02</span><span>writeups</span></span>
+      <strong class="stat-num">{{ printf "%02d" (len $posts) }}</strong>
+      <span class="stat-sub"><span>field notes</span><span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="stat" href="/exploits">
+      <span class="stat-label"><span>/03</span><span>exploits</span></span>
+      <strong class="stat-num">{{ printf "%02d" (len $exploits) }}</strong>
+      <span class="stat-sub"><span>proof of concept</span><span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="stat" href="/products">
+      <span class="stat-label"><span>/04</span><span>products</span></span>
+      <strong class="stat-num">{{ printf "%02d" (len $products) }}</strong>
+      <span class="stat-sub"><span>projects & tools</span><span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+
+  <!-- ── latest transmissions ── -->
+  {{ if $posts }}
+  <section class="panel feed" aria-labelledby="feed-title">
+    <div class="feed-head">
+      <div>
+        <p class="eyebrow eyebrow-tight">
+          <span class="jp">第二章</span>
+          <span class="sep">//</span>
+          <span>FIELD NOTES</span>
+        </p>
+        <h2 class="sec-title" id="feed-title">TRANSMISSIONS</h2>
+      </div>
+      <span class="feed-command"><span class="prompt">$</span> ls ./blog/ | head -5</span>
+    </div>
+
+    <ul class="recent-posts">
+      {{ range $i, $post := first 5 $posts }}
+      <li>
+        <span class="post-index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="post-date">{{ $post.Date.Format "2006-01-02" }}</span>
+        <a href="{{ $post.RelPermalink }}" class="post-link">{{ $post.Title }}</a>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </li>
+      {{ end }}
+    </ul>
+
+    <div class="feed-more">
+      <a href="/blog" class="cmd-btn">cat ./blog/ <span aria-hidden="true">→</span></a>
+      <span class="feed-count">{{ len $posts }} files indexed</span>
+    </div>
+  </section>
+  {{ end }}
+
 </div>
 
 <script>
@@ -18,65 +209,4 @@ document.querySelectorAll('#hero-name span:not(.cursor)').forEach(function(s) {
   });
 });
 </script>
-
-<p class="bio">
-  <span class="prompt">$</span> application security researcher, part-time bug bounty hunter.<br>
-  i break things, find what shouldn't be there, and build tools to do it faster.<br>
-  CVEs disclosed · bugs reported · tools built when nothing else fits.
-</p>
-
-<div class="tags">
-  <span class="tag">web security</span>
-  <span class="tag">source code security</span>
-  <span class="tag">mobile security</span>
-  <span class="tag">bug bounty</span>
-  <span class="tag">exploit dev</span>
-</div>
-
-<div class="socials">
-  {{ with .Site.Params.github }}
-  <a href="{{ . }}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    github
-  </a>
-  {{ end }}
-  {{ with .Site.Params.twitter }}
-  <a href="{{ . }}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    x / twitter
-  </a>
-  {{ end }}
-  {{ with .Site.Params.hackerone }}
-  <a href="{{ . }}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.207 0c-.4836 0-.8774.1018-1.1823.3002-.3044.2003-.4592.4627-.4592.7798v21.809c0 .2766.1581.5277.4752.7609.315.2335.7031.3501 1.1664.3501.4427 0 .8306-.1166 1.1678-.3501.3352-.231.5058-.4843.5058-.761V1.0815c0-.319-.1623-.5769-.4893-.7813C8.0644.1018 7.6702 0 7.207 0zm9.5234 8.662c-.4836 0-.8717.0981-1.1683.3007l-4.439 2.7822c-.1988.1861-.2841.4687-.2473.855.0342.3826.2108.747.5238 1.0907.3145.346.6662.5626 1.0684.6547.3963.0899.6973.041.8962-.143l1.7551-1.0951v9.7817c0 .2767.1522.5278.4607.761.3007.2335.6873.3501 1.1504.3501.463 0 .863-.1166 1.1983-.3501.3371-.2332.5058-.4843.5058-.761V9.7381c0-.3193-.165-.577-.4898-.7754-.3252-.2026-.7288-.3007-1.2143-.3007z"/></svg>
-    hackerone
-  </a>
-  {{ end }}
-  {{ with .Site.Params.linkedin }}
-  <a href="{{ . }}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-    linkedin
-  </a>
-  {{ end }}
-  {{ with .Site.Params.exploitdb }}
-  <a href="{{ . }}" target="_blank" rel="noopener">
-    <img src="/images/edb-spider.png" alt="" aria-hidden="true" width="20" height="16" class="edb-icon">
-    exploit-db
-  </a>
-  {{ end }}
-</div>
-
-{{ $posts := where .Site.RegularPages "Section" "blog" }}
-{{ if $posts }}
-<p class="section-title"><span class="prompt">$</span> ls ./blog/ | head -5</p>
-<ul class="recent-posts">
-  {{ range first 5 $posts }}
-  <li>
-    <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
-    <a href="{{ .RelPermalink }}" class="post-link">{{ .Title }}</a>
-  </li>
-  {{ end }}
-</ul>
-{{ end }}
-</div>
 {{ end }}

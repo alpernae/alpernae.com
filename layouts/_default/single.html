@@ -1,34 +1,50 @@
 {{ define "main" }}
-<div class="wrap">
-<article>
-  <div class="post-header">
-    <h1>{{ .Title }}</h1>
-    <div class="post-meta">
-      <span><span class="prompt">$</span> {{ .Date.Format "2006-01-02" }}</span>
-      <span>·</span>
-      <span>{{ .ReadingTime }} min read</span>
-      {{ if .Params.tags }}
-      <span>·</span>
-      <div class="post-tags">
-        {{ range .Params.tags }}
-        <span class="post-tag {{ . }}">{{ . }}</span>
+<div class="wrap article-wrap">
+  <article class="article-panel">
+    <div class="article-cap">
+      <span>FILE 03 // BLOG</span>
+      <span>{{ .Date.Format "2006.01.02" }}</span>
+      <span>{{ .ReadingTime }} MIN READ</span>
+    </div>
+
+    <header class="post-header">
+      <p class="eyebrow eyebrow-tight">
+        <span class="jp">第三章</span>
+        <span class="sep">//</span>
+        <span>FIELD NOTE</span>
+      </p>
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        <span><span class="prompt">$</span> {{ .Date.Format "2006-01-02" }}</span>
+        <span class="meta-sep">/</span>
+        <span>{{ .ReadingTime }} min read</span>
+        {{ if .Params.tags }}
+        <span class="meta-sep">/</span>
+        <div class="post-tags">
+          {{ range .Params.tags }}
+          <span class="post-tag {{ . }}">{{ . }}</span>
+          {{ end }}
+        </div>
         {{ end }}
       </div>
-      {{ end }}
+    </header>
+
+    <div class="post-content">
+      {{ .Content }}
     </div>
-  </div>
-  <div class="post-content">
-    {{ .Content }}
-  </div>
-  <div class="post-share">
-    <span class="prompt">$</span> share
-    <a href="https://twitter.com/intent/tweet?url={{ .Permalink | urlize }}&text={{ .Title | urlize }}" target="_blank" rel="noopener" class="share-btn">x / twitter</a>
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlize }}" target="_blank" rel="noopener" class="share-btn">linkedin</a>
-  </div>
-  <nav class="post-nav">
-    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="post-nav-btn">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
-    {{ with .NextInSection }}<a href="{{ .RelPermalink }}" class="post-nav-btn">{{ .Title }} →</a>{{ end }}
-  </nav>
-</article>
+
+    <div class="post-share">
+      <span class="prompt">$</span> share
+      <a href="https://twitter.com/intent/tweet?url={{ .Permalink | urlize }}&text={{ .Title | urlize }}" target="_blank" rel="noopener" class="share-btn">x / twitter</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlize }}" target="_blank" rel="noopener" class="share-btn">linkedin</a>
+    </div>
+
+    <div class="to-be-continued" aria-hidden="true">つづく</div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="post-nav-btn"><span class="nav-dir">← prev</span><span class="nav-title">{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}" class="post-nav-btn next"><span class="nav-dir">next →</span><span class="nav-title">{{ .Title }}</span></a>{{ end }}
+    </nav>
+  </article>
 </div>
 {{ end }}

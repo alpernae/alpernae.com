@@ -4,15 +4,23 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  {{ partial "nav.html" . }}
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
-  <footer>
-    <div class="wrap">
-      <span class="prompt">$</span> © {{ now.Format "2006" }} alpernae · all rights reserved · <a href="mailto:hey@alpernae.com" class="footer-mail">hey@alpernae.com</a>
-    </div>
-  </footer>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="chrome">
+        <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <a href="/" class="chrome-title">alpernae@portfolio: ~</a>
+        <span class="chrome-meta">VOL. 01 <span class="chrome-sep">/</span> {{ now.Format "2006" }}</span>
+      </div>
+      {{ partial "nav.html" . }}
+    </header>
+
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "footer.html" . }}
+  </div>
+
   {{ partial "music-player.html" . }}
   {{ partial "easter-eggs.html" . }}
 </body>

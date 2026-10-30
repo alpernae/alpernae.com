@@ -1,5 +1,5 @@
 <style>
-{{ range $tag, $color := .Site.Data.tags.tags }}
+{{ range $tag, $color := hugo.Data.tags.tags }}
 .post-tag.{{ $tag }} {
   {{ if eq $color "red" }}color: var(--red); border-color: #ff414133;
   {{ else if eq $color "orange" }}color: var(--orange); border-color: #ff8c0033;

@@ -1,32 +1,64 @@
 {{ define "main" }}
-<div class="wrap">
-<div class="page-heading">
-  <h1><span class="prompt">$</span> cat ./blog/index.md</h1>
-  <p class="sub">writeups · research · notes</p>
-</div>
-
-<div class="blog-search-wrap">
-  <span class="blog-search-prompt">grep -i</span>
-  <input class="blog-search" id="blog-search" type="text" placeholder="search posts…" autocomplete="off" spellcheck="false">
-</div>
-
-<ul class="blog-list" id="blog-list">
-  {{ range .Pages }}
-  <li class="blog-item" data-title="{{ lower .Title }}" data-tags="{{ lower (delimit (.Params.tags | default slice) " ") }}">
-    <span class="blog-date">{{ .Date.Format "2006-01-02" }}</span>
-    <div>
-      <a href="{{ .RelPermalink }}" class="blog-title">{{ .Title }}</a>
-      {{ with .Summary }}<p class="blog-excerpt">{{ . | plainify | truncate 120 }}</p>{{ end }}
-      <div class="post-tags">
-        {{ range .Params.tags }}
-        <span class="post-tag {{ . }}">{{ . }}</span>
-        {{ end }}
+<div class="wrap page">
+  <header class="page-head">
+    <div class="page-cap">
+      <span>FILE 02</span>
+      <span>~/blog</span>
+      <span>{{ len .Pages }} ENTRIES</span>
+    </div>
+    <div class="page-head-body">
+      <div>
+        <p class="eyebrow eyebrow-tight">
+          <span class="jp">第二章</span>
+          <span class="sep">//</span>
+          <span>TRANSMISSIONS</span>
+        </p>
+        <h1>TRANSMISSIONS</h1>
+        <p class="page-sub"><span class="prompt">$</span> ls ./blog/ <span class="dim">— writeups · research · notes</span></p>
       </div>
     </div>
-    <span class="read-time">{{ .ReadingTime }} min</span>
-  </li>
-  {{ end }}
-</ul>
+    <div class="stamp page-stamp" aria-hidden="true">
+      <span class="stamp-jp">記</span>
+      <small>LOG</small>
+    </div>
+    <span class="ghost-kanji" aria-hidden="true">記</span>
+  </header>
+
+  <div class="panel index-panel">
+    <div class="search-wrap">
+      <span class="search-prompt">grep -i</span>
+      <input class="blog-search" id="blog-search" type="text" placeholder="search posts…" autocomplete="off" spellcheck="false" aria-label="Search posts">
+      <span class="search-hint">type to filter</span>
+    </div>
+
+    <ul class="blog-list" id="blog-list">
+      {{ range $i, $page := .Pages }}
+      <li class="blog-item" data-title="{{ lower .Title }}" data-tags="{{ lower (delimit (.Params.tags | default slice) " ") }}">
+        <span class="entry-index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <div class="entry-body">
+          <div class="entry-meta">
+            <span class="blog-date">{{ .Date.Format "2006-01-02" }}</span>
+            <span class="meta-sep">/</span>
+            <span class="read-time">{{ .ReadingTime }} min read</span>
+          </div>
+          <a href="{{ .RelPermalink }}" class="blog-title">{{ .Title }}</a>
+          {{ with .Summary }}<p class="blog-excerpt">{{ . | plainify | truncate 140 }}</p>{{ end }}
+          <div class="post-tags">
+            {{ range .Params.tags }}
+            <span class="post-tag {{ . }}">{{ . }}</span>
+            {{ end }}
+          </div>
+        </div>
+        <span class="entry-arrow" aria-hidden="true">↗</span>
+      </li>
+      {{ end }}
+    </ul>
+
+    <div class="table-foot">
+      <span><span class="prompt">$</span> {{ len .Pages }} records indexed</span>
+      <span>end of file</span>
+    </div>
+  </div>
 </div>
 
 <script>

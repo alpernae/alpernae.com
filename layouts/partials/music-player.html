@@ -8,6 +8,7 @@
       <button class="music-skip" onclick="nextTrack()" aria-label="Next">▶▶</button>
       <input type="range" id="music-vol" min="0" max="100" value="40"
              oninput="setVol(this.value)" aria-label="Volume">
+      <button id="music-expand" onclick="toggleMusicBar(this)" aria-label="Expand player" aria-expanded="false">»</button>
     </div>
   </div>
 </div>
@@ -30,11 +31,11 @@ function updateTitle() {
 window.onYouTubeIframeAPIReady = function() {
   ytPlayer = new YT.Player('yt-container', {
     width: 1, height: 1,
-    playerVars: { autoplay: 0, controls: 0, modestbranding: 1 },
+    playerVars: { autoplay: 0, controls: 0, modestbranding: 1, loop: 1, playlist: 'PLSNckY6W-6Fc' },
     events: {
       onReady: function(e) {
         e.target.setVolume(40);
-        e.target.cuePlaylist({list: 'PLZFIL4WtCxxU', listType: 'playlist', index: 0});
+        e.target.cuePlaylist({list: 'PLSNckY6W-6Fc', listType: 'playlist', index: 0});
       },
       onStateChange: function(e) {
         if (e.data === YT.PlayerState.PLAYING) {
@@ -83,5 +84,13 @@ function prevTrack() {
 
 function nextTrack() {
   if (ytPlayer && ytPlayer.nextVideo) { ytPlayer.nextVideo(); }
+}
+
+function toggleMusicBar(btn) {
+  var bar = document.getElementById('music-bar');
+  var open = bar.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.setAttribute('aria-label', open ? 'Collapse player' : 'Expand player');
+  btn.textContent = open ? '«' : '»';
 }
 </script>
