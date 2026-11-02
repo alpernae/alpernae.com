@@ -1,6 +1,6 @@
 ---
 title: "owlaso"
-description: "Web SaaS, mobile & desktop apps in development"
+description: "OwlASO is a desktop (and web) app for ASO keyword analysis and app store review monitoring. Track keyword rankings, popularity and difficulty scores, and monitor user reviews from Google Play and the App Store all in one place."
 date: 2026-10-29T10:00:00-05:00
 categories: ["development", "saas"]
 tags: ["web", "mobile", "desktop", "saas", "app-development"]

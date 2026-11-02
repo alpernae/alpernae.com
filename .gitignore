@@ -6,3 +6,4 @@ content/blog/example-media-post.md
 node_modules/
 package-lock.json
 package.json
+*.ps1
