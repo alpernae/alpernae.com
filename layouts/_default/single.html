@@ -14,6 +14,13 @@
         <span>FIELD NOTE</span>
       </p>
       <h1>{{ .Title }}</h1>
+      {{ if and .Params.show_translations .Translations }}
+      <nav class="post-languages" aria-label="Article language">
+        <span class="language-label">language / dil</span>
+        <a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" aria-current="page">{{ upper .Language.Lang }}</a>
+        {{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}">{{ upper .Language.Lang }}</a>{{ end }}
+      </nav>
+      {{ end }}
       <div class="post-meta">
         <span><span class="prompt">$</span> {{ .Date.Format "2006-01-02" }}</span>
         <span class="meta-sep">/</span>

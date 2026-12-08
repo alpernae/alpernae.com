@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ .Language.Lang }}">
 <head>
   {{ partial "head.html" . }}
 </head>
@@ -21,7 +21,6 @@
     {{ partial "footer.html" . }}
   </div>
 
-  {{ partial "music-player.html" . }}
   {{ partial "easter-eggs.html" . }}
 </body>
 </html>

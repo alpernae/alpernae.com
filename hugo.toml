@@ -2,6 +2,18 @@ baseURL = "https://alpernae.com/"
 locale = "en-us"
 title = "alpernae"
 
+defaultContentLanguage = "en"
+
+[languages]
+  [languages.en]
+    locale = "en-US"
+    label = "English"
+    weight = 1
+  [languages.tr]
+    locale = "tr-TR"
+    label = "Türkçe"
+    weight = 2
+
 [params]
   description = "Application security researcher and bug bounty hunter. Public CVEs, exploit PoCs, and security writeups."
   github    = "https://github.com/alpernae"
