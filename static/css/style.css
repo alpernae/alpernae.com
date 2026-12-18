@@ -625,6 +625,7 @@ main { flex: 1; }
   font-size: 13.5px;
   line-height: 1.85;
 }
+.bio-block .bio + .bio { margin-top: 1.25em; }
 .bio-dim { color: var(--dim); }
 .bio strong { color: var(--ink); font-weight: 500; }
 
